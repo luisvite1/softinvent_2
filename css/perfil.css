@@ -1,0 +1,174 @@
+:root {
+  --bg-page: #f7f7ff;
+  --bg-card: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --accent: #3f4f8c;
+  --radius-lg: 20px;
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.14);
+
+  --rol-admin-bg: #fee2e2;
+  --rol-admin-text: #b91c1c;
+
+  --rol-mesero-bg: #e0f2fe;
+  --rol-mesero-text: #0369a1;
+
+  --rol-barra-bg: #fef9c3;
+  --rol-barra-text: #854d0e;
+
+  --rol-cocina-bg: #dcfce7;
+  --rol-cocina-text: #15803d;
+
+  --rol-seguridad-bg: #ede9fe;
+  --rol-seguridad-text: #5b21b6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+/* Layout general */
+.perfil-page {
+  min-height: 100vh;
+  padding: 1.5rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Link volver */
+.perfil-back {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.perfil-back:hover {
+  text-decoration: underline;
+}
+
+/* Tarjeta principal */
+.perfil-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 2.1rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+/* Avatar redondo */
+.perfil-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 999px;
+  margin: 0 auto 1rem;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Nombre y usuario */
+.perfil-name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.perfil-username {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Badge de rol */
+.rol-badge {
+  display: inline-block;
+  margin-bottom: 1.3rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Colores por rol */
+.rol-admin {
+  background: var(--rol-admin-bg);
+  color: var(--rol-admin-text);
+}
+.rol-mesero {
+  background: var(--rol-mesero-bg);
+  color: var(--rol-mesero-text);
+}
+.rol-barra {
+  background: var(--rol-barra-bg);
+  color: var(--rol-barra-text);
+}
+.rol-cocina {
+  background: var(--rol-cocina-bg);
+  color: var(--rol-cocina-text);
+}
+.rol-seguridad {
+  background: var(--rol-seguridad-bg);
+  color: var(--rol-seguridad-text);
+}
+
+/* Info rápida */
+.perfil-info {
+  display: grid;
+  gap: 0.75rem;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.perfil-info-item h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.perfil-info-item p {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* Botón */
+.perfil-button {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.perfil-button:hover {
+  filter: brightness(1.07);
+}
+
+@media (max-width: 480px) {
+  .perfil-card {
+    padding: 1.7rem 1.4rem 1.6rem;
+  }
+}

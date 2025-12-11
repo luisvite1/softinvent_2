@@ -1,0 +1,73 @@
+:root{
+  --bg:#f6f5fb;
+   --text:#111827; 
+   --muted:#6b7280; 
+   --border:#e5e7eb;
+  --primary:#3f4f8c;
+   --primary-press:#324171; 
+   --error:#D32F2F;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+
+.appbar{position:sticky;top:0;
+  display:flex;
+  align-items:center;gap:8px;
+  padding:12px 10px;background:var(--bg);z-index:5}
+.appbar h1{margin:0;font-size:clamp(18px,2.4vw,22px);font-weight:700}
+.appbar__spacer{width:36px}
+.back-btn{width:36px;height:36px;border:none;border-radius:10px;background:transparent;
+  font-size:18px;cursor:pointer}
+
+.container{max-width:640px;margin:0 auto;padding:8px 14px 28px}
+
+.input-group{display:grid;gap:6px;margin-bottom:12px}
+.input-group input{
+  width:100%;height:46px;padding:0 14px;border:1.3px solid var(--border);
+  border-radius:10px;background:#fff;font-size:15px;outline:none;
+  transition:border-color .15s, box-shadow .15s}
+.input-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(63,79,140,.12)}
+.field-error{min-height:14px;font-size:12px;color:var(--error)}
+
+.roles{margin:6px 0 16px}
+
+.roles > span{
+    display:block;margin-bottom:6px;font-size:14px
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:#f1f2f6;
+  font-weight:700;font-size:12px;color:#3a4560;cursor:pointer}
+.chip--active{background:#e1e6fb;border-color:#cbd3ff;color:#2b3766}
+
+.btn-primary{
+  width:100%;height:46px;border:none;border-radius:999px;color:#fff;background:var(--primary);
+  font-weight:700;box-shadow:0 6px 18px rgba(16,24,40,.06);cursor:pointer}
+.btn-primary:active{background:var(--primary-press);transform:translateY(1px)}
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  .select-role {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #d1d1d1;
+    background: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.25s ease;
+    appearance: none;
+}
+
+.select-role:focus {
+    border-color: #3f4f8c;
+    box-shadow: 0 0 0 3px rgba(63, 79, 140, 0.2);
+}
+
+.select-role:hover {
+    border-color: #3f4f8c;
+}

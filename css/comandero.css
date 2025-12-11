@@ -1,0 +1,419 @@
+:root{
+  --bg:#f6f5fb;
+  --card:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --primary:#3f4f8c;
+  --primary-press:#324171;
+  --accent:#16a34a;
+  --danger:#dc2626;
+}
+
+/* ===================== BASE ===================== */
+*{ box-sizing:border-box; }
+
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===================== APPBAR ===================== */
+.appbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  background:var(--card);
+  box-shadow:0 2px 8px rgba(15,23,42,.05);
+}
+.appbar__title{
+  margin:0;
+  font-size:18px;
+  font-weight:800;
+}
+.appbar__subtitle{
+  margin:0;
+  font-size:12px;
+  color:var(--muted);
+}
+.appbar__logout{
+  border:none;
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:12px;
+  font-weight:600;
+  background:#fee2e2;
+  color:#b91c1c;
+  cursor:pointer;
+}
+
+/* ===================== LAYOUT GENERAL ===================== */
+
+.page{
+  max-width:1400px;
+  margin:0 auto;
+  padding:24px;
+  display:grid;
+  gap:24px;
+}
+
+/* Móvil: 1 columna */
+@media (max-width: 767px) {
+  .page{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "mesa"
+      "productos"
+      "pedido"
+      "resumen";
+  }
+}
+
+/* Tablet: 2 columnas */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .page{
+    grid-template-columns:1.1fr 1.4fr;
+    grid-template-areas:
+      "mesa      pedido"
+      "productos productos"
+      "resumen   resumen";
+  }
+}
+
+/* Escritorio: mesa | productos | pedido, resumen abajo de mesa */
+@media (min-width: 1200px) {
+  .page{
+    grid-template-columns:320px minmax(0,2fr) 360px;
+    grid-template-rows:auto auto;
+    grid-template-areas:
+      "mesa     productos pedido"
+      "resumen productos pedido";
+    column-gap:24px;
+    row-gap:8px;
+  }
+}
+
+/* Áreas de grid (recuerda poner estas clases en el HTML) */
+.panel--mesa     { grid-area:mesa; }
+.panel--productos{ grid-area:productos; }
+.panel--pedido   { grid-area:pedido; }
+.panel--resumen  { grid-area:resumen; }
+
+/* ===================== TARJETAS (PANELES) ===================== */
+
+.panel{
+  background:#ffffff;
+  border-radius:18px;
+  box-shadow:0 10px 35px rgba(15,23,42,0.08);
+  border:1px solid var(--border);
+  padding:20px 24px;
+  box-sizing:border-box;
+}
+
+/* Títulos/subtítulos */
+.panel__title{
+  margin:0 0 8px;
+  font-size:1.05rem;
+  font-weight:700;
+  color:#111827;
+}
+.panel__subtitle{
+  margin:0 0 12px;
+  font-size:0.9rem;
+  color:#6b7280;
+}
+
+/* ====== Mesa actual: MÁS PEQUEÑA ====== */
+
+.panel--mesa{
+  align-self:flex-start;      /* no se estira a todo el alto */
+  padding:16px 18px;          /* menos padding */
+  max-height:210px;           /* límite de altura */
+}
+
+.field-label{
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:4px;
+  display:block;
+}
+.select{
+  width:100%;
+  height:40px;
+  border-radius:10px;
+  border:1.3px solid var(--border);
+  padding:0 10px;
+  font-size:14px;
+  background:#fdfdff;
+}
+.select:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(63,79,140,.16);
+}
+.mesa-info{
+  margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ===================== BOTÓN NUEVA MESA (LINK PEQUEÑO) ===================== */
+
+.panel__header--between{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.btn-link-sm{
+  font-size:0.875rem;
+  color:#3f4f8c;
+  text-decoration:none;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid #d0d4f0;
+  background:#f5f6ff;
+  cursor:pointer;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.btn-link-sm:hover{
+  background:#3f4f8c;
+  color:#fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+/* ===================== BUSCADOR Y CHIPS ===================== */
+
+.search{
+  flex:1;
+  min-width:160px;
+  height:36px;
+  border-radius:999px;
+  border:1.3px solid var(--border);
+  padding:0 12px;
+  font-size:13px;
+}
+.search:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(63,79,140,.12);
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:6px 0 8px;
+}
+.chip{
+  border-radius:999px;
+  border:1px solid var(--border);
+  padding:4px 10px;
+  font-size:12px;
+  background:#f9fafb;
+  cursor:pointer;
+}
+.chip--active{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
+}
+
+/* ===================== PRODUCTOS ===================== */
+
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:8px;
+  margin-top:4px;
+}
+.product-card{
+  border-radius:12px;
+  border:1px solid var(--border);
+  padding:8px 8px 10px;
+  background:#fdfdff;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.product-card__title{
+  font-size:13px;
+  font-weight:600;
+}
+.product-card__category{
+  font-size:11px;
+  color:var(--muted);
+}
+.product-card__price{
+  font-size:13px;
+  font-weight:700;
+}
+.btn-primary,
+.product-add{
+  border:none;
+  border-radius:999px;
+  height:28px;
+  padding:0 14px;
+  font-size:12px;
+  font-weight:600;
+  background:var(--primary);
+  color:#fff;
+  cursor:pointer;
+}
+.product-add{ margin-top:4px; }
+.product-add:active,
+.btn-primary:active{
+  background:var(--primary-press);
+}
+
+/* ===================== PEDIDO ===================== */
+
+.panel--pedido{
+  display:flex;
+  flex-direction:column;
+  align-self:flex-start;
+  max-height:520px;           /* altura controlada de la card */
+}
+
+.pedido-mesa{
+  font-size:14px;
+  color:#6b7280;
+  margin:0 0 8px;
+}
+
+/* Lista del pedido */
+.pedido-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  flex-grow:1;
+  max-height:280px;
+  overflow-y:auto;
+}
+
+/* Item del pedido */
+.pedido-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  background:#f9fafb;
+  border-radius:14px;
+  padding:12px;
+  margin-bottom:10px;
+  gap:8px;
+}
+.pedido-item__info{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:14px;
+}
+.pedido-item__info span{
+  color:#6b7280;
+  font-size:13px;
+}
+
+/* Botones + - X */
+.pedido-item__actions{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+.btn-icon{
+  border:none;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  font-size:16px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.btn-icon.btn-primary{ background:#3f4f8c; color:#fff; }
+.btn-icon.btn-secondary{ background:#e5e7eb; color:#111; }
+.btn-icon.btn-danger{ background:#fee2e2; color:#991b1b; }
+
+/* Footer del pedido */
+.pedido-footer{
+  border-top:1px solid #e5e7eb;
+  padding-top:12px;
+  margin-top:8px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.pedido-total{
+  font-size:18px;
+  font-weight:700;
+  margin:0;
+}
+.pedido-footer__actions{
+  display:flex;
+  gap:10px;
+}
+.btn-secondary{
+  background:#e5e7eb;
+  border:none;
+  padding:12px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:500;
+}
+
+/* ===================== RESUMEN DE MESAS ===================== */
+
+.panel--resumen{
+  align-self:flex-start;
+}
+
+.mesas-resumen{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  max-height:calc(100vh - 260px);
+  overflow-y:auto;
+  padding-right:4px;
+}
+
+.mesa-resumen-card{
+  border-radius:14px;
+  background:#f9fafb;
+  padding:10px 12px;
+  border:1px solid #e5e7eb;
+}
+.mesa-resumen-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+.mesa-resumen-header h3{
+  margin:0;
+  font-size:0.98rem;
+  font-weight:600;
+  color:#111827;
+}
+.mesa-resumen-total{
+  font-weight:700;
+  font-size:0.95rem;
+  color:#111827;
+}
+.mesa-resumen-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  font-size:0.85rem;
+  color:#4b5563;
+}
+.mesa-resumen-list li + li{
+  margin-top:2px;
+}

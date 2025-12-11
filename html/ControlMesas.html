@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Control de mesas</title>
+  <link rel="stylesheet" href="../css/controlmesas.css" />
+</head>
+<body>
+  <!-- AppBar -->
+  <header class="appbar">
+    <button class="back-btn" id="backBtn" aria-label="Volver">←</button>
+    <h1>Control de mesas</h1>
+    <div class="appbar__spacer"></div>
+  </header>
+
+  <main class="container">
+    <!-- Formulario nueva mesa -->
+    <form id="mesaForm" class="form" novalidate>
+      <div class="input-group">
+        <input id="nombreMesa" type="text" placeholder="Nombre de la nueva mesa" required />
+      </div>
+
+      <div class="input-group">
+        <input id="capacidadMesa" type="number" min="1" placeholder="Capacidad (personas)" required />
+      </div>
+
+      <div class="input-group">
+        <input id="ubicacionMesa" type="text" placeholder="Ubicación (ej: Interior, Terraza)" required />
+      </div>
+
+      <button type="submit" class="btn-primary">Agregar mesa</button>
+    </form>
+
+    <!-- Listado -->
+    <section class="list-section">
+      <p class="section-title">Mesas existentes:</p>
+      <div id="mesasList" class="mesas-list">
+        <!-- Se llena desde JS -->
+      </div>
+    </section>
+  </main>
+
+  <script src="../JavaScript/controlmesas.js" defer></script>
+</body>
+</html>

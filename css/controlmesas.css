@@ -1,0 +1,323 @@
+:root {
+  --bg-page: #f7f7ff;
+  --bg-card: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --accent: #3f4f8c;
+  --radius-lg: 18px;
+  --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+  --estado-libre-bg: #e3f9e5;
+  --estado-libre-text: #166534;
+  --estado-ocupada-bg: #fee2e2;
+  --estado-ocupada-text: #b91c1c;
+  --estado-cuenta-bg: #fef3c7;
+  --estado-cuenta-text: #92400e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+/* -------- Topbar -------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  background: var(--bg-page);
+}
+
+.topbar__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.topbar__back {
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+/* -------- Layout -------- */
+
+.mesas-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+}
+
+.mesas-header__text {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* -------- Grid de tarjetas -------- */
+
+.mesas-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.mesa-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem 1.1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Header de la tarjeta */
+
+.mesa-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.mesa-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Badge estado */
+
+.mesa-card__badge {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.estado--libre {
+  background: var(--estado-libre-bg);
+  color: var(--estado-libre-text);
+}
+
+.estado--ocupada {
+  background: var(--estado-ocupada-bg);
+  color: var(--estado-ocupada-text);
+}
+
+.estado--cuenta {
+  background: var(--estado-cuenta-bg);
+  color: var(--estado-cuenta-text);
+}
+
+/* Contenido de la tarjeta */
+
+.mesa-card__body {
+  margin: 0;
+}
+
+.mesa-card__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding-top: 0.15rem;
+}
+
+.mesa-card__row dt {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.mesa-card__row dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Mensaje vacío */
+
+.mesas-empty {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Responsivo pequeño */
+
+@media (max-width: 480px) {
+  .topbar__title {
+    font-size: 1.25rem;
+  }
+}
+
+/* css/controlmesas.css */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f6fb;
+  color: #111827;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 2rem auto;
+  padding: 0 1rem 3rem;
+}
+
+.link-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #3f4f8c;
+  text-decoration: none;
+}
+
+.link-back:hover {
+  text-decoration: underline;
+}
+
+.page__title {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.page__subtitle {
+  margin: 0.25rem 0 1.5rem;
+  color: #6b7280;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+  margin-top: 1.5rem;
+}
+
+.card__title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.form-card {
+  margin-top: 2rem;
+}
+
+.form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  border-radius: 0.75rem;
+  border: 1px solid #d1d5db;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #3f4f8c;
+  box-shadow: 0 0 0 2px rgba(63, 79, 140, 0.15);
+}
+
+.form__actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.btn-primary {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.6rem;
+  background: #3f4f8c;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #334174;
+}
+
+.btn-link {
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table thead {
+  background: #f3f4f6;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-small {
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.8rem;
+  border: 1px solid #3f4f8c;
+  background: #fff;
+  color: #3f4f8c;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-small:hover {
+  background: #eef2ff;
+}
+
+.btn-danger {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #fee2e2;
+}

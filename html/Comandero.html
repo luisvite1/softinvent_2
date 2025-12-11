@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SOFTINVENT - Comandero</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="../css/comandero.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="appbar">
+    <h1 class="appbar__title">SOFTINVENT</h1>
+    <p class="appbar__subtitle">Comandero general</p>
+    <button id="btnLogout" class="appbar__logout">Salir</button>
+  </header>
+
+  <main class="page">
+    <!-- Selección de mesa -->
+   <section class="panel">
+  <div class="panel__header panel__header--between">
+    <h2 class="panel__title">Mesa actual</h2>
+    <a href="NuevaMesa.php?from=comandero" class="btn-link-sm">+ Nueva mesa</a>
+  </div>
+
+  <label class="field-label" for="mesaSelect">Selecciona una mesa</label>
+  <select id="mesaSelect" class="select">
+    <!-- Se rellena desde JS con las mesas de la BD -->
+  </select>
+
+  <p class="mesa-info" id="mesaInfo">
+    Selecciona una mesa para empezar a tomar el pedido.
+  </p>
+</section>
+
+
+    <!-- Productos -->
+    <section class="panel panel--productos">
+      <div class="panel__header">
+        <h2 class="panel__title">Productos</h2>
+        <input
+          id="searchInput"
+          type="text"
+          class="search"
+          placeholder="Buscar producto..."
+        />
+      </div>
+
+      <div class="chips" id="categoryChips">
+        <!-- Filtros de categoría -->
+      </div>
+
+      <div id="productsGrid" class="products-grid">
+        <!-- Cards de productos -->
+      </div>
+    </section>
+
+    <!-- Pedido actual -->
+   <section class="panel panel--pedido">
+  <h2 class="panel__title">Pedido de la mesa</h2>
+  <p class="pedido-mesa" id="pedidoMesaLabel">Pedido de Mesa</p>
+
+  <ul id="pedidoList" class="pedido-list"></ul>
+
+  <div class="pedido-footer">
+    <p class="pedido-total">
+      Total: <span id="pedidoTotal">$0.00</span>
+    </p>
+
+    <div class="pedido-footer__actions">
+      <button id="btnClearPedido" class="btn-secondary">
+        Limpiar pedido
+      </button>
+      <button id="btnEnviarPedido" class="btn-primary">
+        Enviar pedido
+      </button>
+    </div>
+  </div>
+</section>
+
+
+     
+    <section class="panel panel--resumen">
+      <h2 class="panel__title">Resumen de mesas</h2>
+      <p class="panel__subtitle">Lo que lleva cada mesa en esta sesión.</p>
+
+      <div id="mesasResumen" class="mesas-resumen">
+        
+      </div>
+    </section>
+  </main>
+
+  <script src="../JavaScript/comandero.js"></script>
+</body>
+</html>
